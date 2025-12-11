@@ -1,0 +1,34 @@
+body {
+    background-color: #f4f6f8;
+    color: #333;
+    font-family: 'Noto Sans KR', sans-serif;
+    margin: 0;
+}
+.container { max-width: 800px; margin: 0 auto; padding: 20px; background: white; min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+
+header { text-align: center; border-bottom: 2px solid #e03131; padding-bottom: 20px; margin-bottom: 20px; }
+header h1 { color: #e03131; margin: 0; }
+header p { color: #666; }
+
+.control-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: #f8f9fa; padding: 15px; border-radius: 8px; }
+.urgent-box { grid-column: 1 / -1; background-color: #ffe3e3; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #e03131; }
+
+input { padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+button { padding: 8px 15px; cursor: pointer; border: none; border-radius: 4px; background: #495057; color: white; }
+.btn-search { background-color: #1098ad; }
+.btn-urgent { background-color: #e03131; font-weight: bold; font-size: 1.1rem; animation: pulse 2s infinite; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
+th { background-color: #f1f3f5; }
+
+.badge { padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; color: white; }
+.badge-er { background-color: #e03131; } /* 응급실 빨간색 */
+.badge-pharm { background-color: #37b24d; } /* 약국 초록색 */
+.row-er { background-color: #fff5f5; }
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}

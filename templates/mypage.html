@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>마이페이지 - 얼마야</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #fdfdfd; font-family: 'Noto Sans KR', sans-serif; padding: 20px; color: #333; margin: 0; }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 2px solid #ff6f0f; padding-bottom: 20px; }
+        h1 { margin: 0; color: #333; font-size: 1.8rem; font-family: 'Jua', sans-serif; }
+        h1 span { color: #ff6f0f; }
+        
+        .btn { padding: 10px 18px; border-radius: 10px; text-decoration: none; color: white; font-weight: bold; font-size: 0.9rem; transition: 0.2s; }
+        .btn-home { background: #ff6f0f; }
+        .btn-logout { background: #555; }
+        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        th, td { padding: 18px; text-align: left; border-bottom: 1px solid #f1f1f1; }
+        th { background: #fff8f0; color: #d35400; font-weight: bold; }
+        tr:hover { background: #fafafa; }
+        
+        .badge { padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; color: white; font-weight: bold; display: inline-block; }
+        .good { background: #2e7d32; }
+        .bad { background: #c62828; }
+        .normal { background: #555; }
+
+        /* [NEW] 재검색 링크 스타일 */
+        .re-search-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+            display: block; /* 전체 영역 클릭 가능하게 */
+            transition: 0.2s;
+        }
+        .re-search-link:hover {
+            color: #ff6f0f;
+        }
+        .re-search-icon {
+            font-size: 0.8rem;
+            color: #ccc;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span>{{ name }}</span>님의 기록</h1>
+            <div>
+                <a href="/" class="btn btn-home">메인으로</a>
+                <a href="/logout" class="btn btn-logout">로그아웃</a>
+            </div>
+        </header>
+
+        {% if histories %}
+        <table>
+            <thead>
+                <tr>
+                    <th width="20%">날짜</th>
+                    <th>상품명 (클릭하여 다시보기)</th>
+                    <th width="20%">당시 가격</th>
+                    <th width="15%">판정</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in histories %}
+                <tr>
+                    <td style="color:#888; font-size:0.9rem;">{{ item.date.strftime('%Y-%m-%d') }}</td>
+                    <td>
+                        <a href="/?re_search={{ item.item_name }}&price={{ item.user_price }}" class="re-search-link">
+                            {{ item.item_name }} <span class="re-search-icon">🔍</span>
+                        </a>
+                    </td>
+                    <td>{{ item.user_price }}원</td>
+                    <td>
+                        <span class="badge {% if '꿀매물' in item.grade %}good{% elif '주의' in item.grade or '의심' in item.grade %}bad{% else %}normal{% endif %}">
+                            {{ item.grade }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div style="text-align:center; padding:60px; color:#999; border: 2px dashed #eee; border-radius: 15px; margin-top:30px;">
+            <p style="font-size:1.1rem;">아직 판독 기록이 없습니다.</p>
+            <a href="/" style="color:#ff6f0f; font-weight:bold; text-decoration:none; font-size:1rem;">첫 검색 하러 가기 &rarr;</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
